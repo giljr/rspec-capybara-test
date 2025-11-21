@@ -1,139 +1,118 @@
-# RSpec + Capybara + Rails Blog com Devise
 
-<!-- Pipeline Badge -->
+## RSpec + Capybara + Rails Blog with Devise
 
-[![test: passed](https://git.sefin.ro.gov.br/rails/rspec-capybara-test/badges/master/pipeline.svg?ignore_skipped=true)](https://git.sefin.ro.gov.br/rails/rspec-capybara-test/-/commits/master) [![Ruby](https://img.shields.io/badge/ruby-3.2.2-red?logo=ruby&logoColor=white)](https://www.ruby-lang.org/) [![Rails](https://img.shields.io/badge/rails-7.1.5.2-blue?logo=rubyonrails&logoColor=white)](https://rubyonrails.org/)
 
-Este projeto é uma **aplicação de blog em Rails 7** com **autenticação completa de usuários** e **gerenciamento de posts**.  
-Ele utiliza **Devise** para autenticação e **Bootstrap 5** para estilização, com foco em uma interface limpa e testes robustos usando **RSpec** e **Capybara**.
+This project is a Rails 7 blog application with full user authentication and post management.
+It uses Devise for authentication and Bootstrap 5 for styling, focusing on a clean interface and strong testing setup using RSpec and Capybara.
 
----
+### ✨ Features
+```
+Authentication (Devise)
 
-## ✨ Funcionalidades
+Sign up, login, logout
 
-- **Autenticação (Devise)**
-  - Cadastro, login e logout
-  - Edição de conta (nome, e-mail, senha)
-  - Mensagens flash com alerts do Bootstrap
-- **Navegação**
-  - Navbar dinâmica (links diferentes para usuários autenticados ou visitantes)
-  - Dropdown do usuário com ações rápidas
-- **Blog**
-  - Posts pertencem a um Usuário
-  - Criar, editar e excluir posts
-  - Páginas públicas de `index` e `show`
-  - Cada post exibe **autor** e **contador de visualizações**
-- **Seed de Dados**
-  - Usuário de exemplo
-  - Posts de exemplo vinculados a este usuário
+Account editing (name, email, password)
 
----
+Flash messages styled with Bootstrap alerts
+```
+###  Navigation
+```
+Dynamic navbar (different links for visitors and logged-in users)
 
-## ⚙️ Configuração
+User dropdown with quick actions
+```
+### Blog
+```
+Posts belong to a User
 
-1. Clone o repositório e instale as dependências:
-   ```bash
-   bundle install
-   ```
-   Configure o banco de dados:
+Create, edit, and delete posts
 
-```bash
+Public index and show screens
+
+Each post shows author and view counter
+```
+### Seed Data
+```
+Example user
+
+Example posts linked to that user
+```
+### ⚙️ Setup
+
+Clone the repository and install dependencies:
+```
+bundle install
+```
+
+Configure the database:
+```
 rails db:migrate
 rails db:seed
 ```
 
-Inicie o servidor:
-
-```bash
+Start the server:
+```
 rails server
 ```
 
-Abra no navegador:
+Open in browser:
 http://localhost:3000
 
-## 📂 Estrutura do Projeto
+### 📂 Project Structure
 
-#### Models
-
-```bash
-User (Devise: nome, e-mail, senha)
-
-Post (pertence a User)
+Models
 ```
+User (Devise: name, email, password)
 
+Post (belongs_to User)
+```
 Controllers
-
-```bash
-Controllers customizados do Devise (users/registrations, users/sessions)
 ```
-
-#### Views
-
-```bash
-Views do Devise personalizadas com Bootstrap
-
-Views de posts (index, show, new, edit)
+Custom Devise controllers (users/registrations, users/sessions)
 ```
+Views
 
-#### UI
-
-```bash
-Navbar com gerenciador de sessão
-
-Mensagens flash estilizadas com Bootstrap
+Customized Devise views with Bootstrap
 ```
-
-## 🔐 Fluxo de Autenticação
-
-#### Visitantes
-
-```bash
-Podem visualizar posts (index, show)
+Post views (index, show, new, edit)
 ```
-
-#### Usuários logados
-
-```bash
-Podem criar, editar e excluir posts
-
-Acessar configurações de conta
-
-Gerenciar posts diretamente pelo dropdown do navbar
+UI
 ```
+Navbar with session management
 
-## 📖 Notas
-
+Flash messages styled with Bootstrap
 ```
+### 🔐 Authentication Flow
+`Visitors`
+Can view posts (index, show)
+
+`Logged-in Users`
+Can create, edit, and delete posts
+
+### Access account settings
+
+Manage posts directly from the navbar dropdown
+```
+📖 Notes
 Rails: 7.x
-
 Devise: 4.9.2
-
 Bootstrap: 5
-
-Testes: RSpec + Capybara
-
-Projetado considerando LGPD/GDPR
+Tests: RSpec + Capybara
+Designed with LGPD/GDPR in mind
 ```
+### ✍️ After Running Bundler Audit
 
-## ✍️ Após rodar o Bundler Audit
+Version Upgrade Recommendation Table
 
-- [Tabela Comparativa de Atualização de Versões](docs/imgs/bundler-audit/bundler_audit_recommendation.md)
+### 🚀 Next Steps
+Improve post design/layout
+Add pagination
+Extend user profiles (avatars/bios)
+Increase test coverage
 
-## 🚀 Próximos Passos
+### 📚 Resources
 
-```
-Melhorar design e layout dos posts
-
-Adicionar paginação
-
-Estender perfis de usuários (avatars/bios)
-
-Ampliar cobertura de testes
-```
-
-## 📚 Recursos
-
-Esta lista agrupa todos os links úteis para testes por matéria.
+This list groups all useful links for topic-based testing.
 
 #### 📚 Capybara
 
@@ -223,5 +202,3 @@ Esta lista agrupa todos os links úteis para testes por matéria.
 - [@giljr](https://github.com/giljr/jp_rspec_tdd_rails8)
 
 ## License
-
-[SEFIN-RO]()
