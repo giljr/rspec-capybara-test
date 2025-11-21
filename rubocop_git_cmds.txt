@@ -1,0 +1,54 @@
+# Create a branch - RuboCop Test
+git switch rubocop_test
+git switch -c rubocop_test
+
+# Adding Gems
+bundle add rubocop --require=false
+bundle add rubocop-rails --require=false   # optional, but nice for Rails
+bundle add rubocop --group "development"
+bundle add rubocop-rails --group "development"
+bundle add standard --group "development" # optional
+
+# Ensure RuboCop binary is available
+bundle binstubs rubocop --force
+
+# Check RuboCop version
+bundle exec rubocop -V
+bundle exec rubocop --version
+
+# Run RuboCop
+bin/rubocop
+rubocop
+rubocop -a
+rubocop -A
+
+# Run only specific cops
+rubocop --only Style/Documentation
+rubocop app/controllers/pages_controller.rb --only Style/Documentation
+rubocop app/controllers/users/registrations_controller.rb --only Style/Documentation
+rubocop --only Layout/LineLength
+rubocop --only RSpec/MultipleExpectations
+rubocop --only RSpec/DescribeClass
+rubocop --only RSpec/InstanceVariable
+
+# Re-run with cache disabled or cleared
+rubocop -a --cache false
+rubocop --cache false
+rubocop --cache false --only RSpec/InstanceVariable
+rm -f .rubocop_cache
+
+# Initialize a default config
+rubocop --init
+
+# Run RuboCop via Bundler
+bundle exec rubocop
+bundle exec rubocop .
+
+# Example of RuboCop custom script
+ruby offense_sorter.rb 
+
+# Utility info
+bundle show rubocop
+
+# Step-by-step RuboCop resolution
+rubocop --auto-gen-config --auto-gen-only-exclude --no-exclude-limit

@@ -1,0 +1,64 @@
+pt-BR:
+  # Mensagens de erros genéricos do Rails
+  errors:
+    messages:
+      not_found: "não foi encontrado"
+      not_saved: "Não foi possível salvar %{resource}: %{errors}"
+      record_invalid: "Validação falhou: %{errors}"
+      taken: "já está em uso"
+      blank: "não pode ficar em branco"
+      too_short: "é muito curto (mínimo %{count} caracteres)"
+      too_long: "é muito longo (máximo %{count} caracteres)"
+      confirmation: "não é igual à confirmação"
+      accepted: "deve ser aceito"
+      empty: "não pode ficar vazio"
+      equal_to: "deve ser igual a %{count}"
+      even: "deve ser par"
+      odd: "deve ser ímpar"
+      greater_than: "deve ser maior que %{count}"
+      greater_than_or_equal_to: "deve ser maior ou igual a %{count}"
+      less_than: "deve ser menor que %{count}"
+      less_than_or_equal_to: "deve ser menor ou igual a %{count}"
+      other_than: "deve ser diferente de %{count}"
+      wrong_length: "tem tamanho incorreto (deve ter %{count} caracteres)"
+      not_a_number: "não é um número"
+
+  # Traduções do Devise
+  devise:
+    sessions:
+      signed_in: "Login realizado com sucesso."
+      signed_out: "Logout realizado com sucesso."
+      already_signed_out: "Você já saiu."
+    registrations:
+      signed_up: "Bem-vindo! Você se registrou com sucesso."
+      updated: "Sua conta foi atualizada com sucesso."
+      destroyed: "Sua conta foi removida com sucesso."
+    passwords:
+      send_instructions: "Você receberá instruções para redefinir sua senha por email."
+      updated: "Sua senha foi alterada com sucesso."
+      updated_not_active: "Sua senha foi alterada com sucesso, mas sua conta não está ativa."
+    confirmations:
+      send_instructions: "Você receberá instruções para confirmar sua conta por email."
+      confirmed: "Sua conta foi confirmada com sucesso."
+    unlocks:
+      send_instructions: "Você receberá instruções para desbloquear sua conta por email."
+      unlocked: "Sua conta foi desbloqueada com sucesso."
+    failure:
+      user:
+        not_found_in_database: "Email ou senha inválidos."
+        invalid: "Email ou senha inválidos."
+        locked: "Sua conta está bloqueada."
+        last_attempt: "Última tentativa. Sua conta será bloqueada em caso de falha."
+        inactive: "Sua conta não está ativa."
+        unauthenticated: "Você precisa fazer login para continuar."
+        already_authenticated: "Você já está logado."
+      invalid: "Email ou senha inválidos."
+      unauthenticated: "Você precisa fazer login para continuar."
+      already_authenticated: "Você já está logado."
+    mailer:
+      confirmation_instructions:
+        subject: "Instruções para confirmar sua conta"
+      reset_password_instructions:
+        subject: "Instruções para redefinir sua senha"
+      unlock_instructions:
+        subject: "Instruções para desbloquear sua conta"

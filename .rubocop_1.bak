@@ -1,0 +1,89 @@
+# frozen_string_literal: true
+
+require:
+  - rubocop-capybara
+  - rubocop-factory_bot
+  - rubocop-performance
+  - rubocop-rails
+  - rubocop-rspec
+  - rubocop-rspec_rails
+
+AllCops:
+  TargetRubyVersion: 3.2.2
+  TargetRailsVersion: 7.2
+  NewCops: enable
+  Exclude:
+    - ".git/**/*"
+    - "bin/**/*"
+    - "node_modules/**/*"
+    - "vendor/**/*"
+
+# === Custom rule: max line length ===
+Layout/LineLength:
+  Max: 120
+  IgnoredPatterns:
+    - '^#'  # ignore all comment lines
+
+# 💡 Tip: Controller specs often have multiple expectations — this is fine.
+RSpec/MultipleExpectations:
+  Enabled: false
+
+# === Disable DescribeClass globally ===
+RSpec/DescribeClass:
+  Enabled: false
+RSpec/Rails/DescribeClass:
+  Enabled: false
+
+# === Disable instance variable checks in specs ===
+RSpec/InstanceVariable:
+  Enabled: false
+RSpec/Rails/InstanceVariable:
+  Enabled: false
+
+# === Disable all reported cops ===
+RSpec/ExampleLength:
+  Enabled: false
+RSpec/ContextWording:
+  Enabled: false
+RSpec/ExpectActual:
+  Enabled: false
+RSpec/VerifiedDoubles:
+  Enabled: false
+Naming/VariableNumber:
+  Enabled: false
+RSpec/SpecFilePathFormat:
+  Enabled: false
+RSpec/MessageSpies:
+  Enabled: false
+Rails/I18nLocaleTexts:
+  Enabled: false
+Rails/LexicallyScopedActionFilter:
+  Enabled: false
+RSpec/IndexedLet:
+  Enabled: false
+Style/CaseEquality:
+  Enabled: false
+Style/GlobalVars:
+  Enabled: false
+RSpec/IdenticalEqualityAssertion:
+  Enabled: false
+Rails/SkipsModelValidations:
+  Enabled: false
+Lint/UnusedMethodArgument:
+  Enabled: false
+Rails/HasManyOrHasOneDependent:
+  Enabled: false
+Rails/NotNullColumn:
+  Enabled: false
+Rails/ReversibleMigration:
+  Enabled: false
+Lint/Debugger:
+  Enabled: false
+Capybara/NegationMatcherAfterVisit:
+  Enabled: false
+RSpec/StubbedMock:
+  Enabled: false
+RSpec/UnspecifiedException:
+  Enabled: false
+RSpec/AnyInstance:
+  Enabled: false

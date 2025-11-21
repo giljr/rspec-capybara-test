@@ -1,0 +1,38 @@
+{
+  // === Ruby LSP Features ===
+  "rubyLsp.enabledFeatures": {
+    "diagnostics": true,     // Show linting / RuboCop messages
+    "formatting": true,      // Enable code formatting
+    "codeActions": true      // Enable auto-fixes & refactor suggestions
+  },
+
+  // === Default formatter for Ruby files ===
+  "[ruby]": {
+    "editor.defaultFormatter": "Shopify.ruby-lsp"
+  },
+  "rubyLsp.formatter": "rubocop", // Use RuboCop as formatter
+
+  // === Run RuboCop through Bundler (portable setup) ===
+  "rubyLsp.diagnostics.executePath": "bundle",
+  "rubyLsp.diagnostics.command": ["exec", "rubocop", "--format", "json"],
+
+  // === Auto format & fix on save ===
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+
+  // === Auto-detect Ruby version manager ===
+  "rubyLsp.rubyVersionManager": "auto", // auto / rbenv / rvm / asdf / chruby
+
+  // === YAML schema for RuboCop config ===
+  "yaml.schemas": {
+    "https://json.schemastore.org/rubocop.json": ".rubocop.yml"
+  },
+
+  // === Let Ruby LSP find Ruby automatically ===
+  "ruby.interpreter.commandPath": "ruby",
+
+  // === Auto-detect project root ===
+  "rubyLsp.projectRoot": "${workspaceFolder}"
+}

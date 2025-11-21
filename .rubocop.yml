@@ -1,0 +1,45 @@
+inherit_from: .rubocop_todo.yml
+
+# === Layout Rules ===
+# Allow up to 120 characters per line.
+# Ignore comment lines when enforcing line length.
+Layout/LineLength:
+  Max: 120
+  IgnoredPatterns:
+    - '^#'
+
+# === Global Exclusions ===
+# Skip RuboCop checks in all bin/ scripts.
+AllCops:
+  Exclude:
+    - 'bin/**/*'
+
+# === Metrics Rules ===
+# Allow long test blocks but keep app logic tight.
+Metrics/BlockLength:
+  Exclude:
+    - 'spec/**/*'
+
+# Ignore method length and complexity checks for bin scripts.
+Metrics/MethodLength:
+  Exclude:
+    - 'bin/bundle'
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - 'bin/bundle'
+
+Metrics/PerceivedComplexity:
+  Exclude:
+    - 'bin/bundle'
+
+# Skip unused argument warning for PostsController.
+Lint/UnusedMethodArgument:
+  Exclude:
+    - 'app/controllers/posts_controller.rb'
+
+# === Style Rules ===
+# Allow === usage in test matchers only.
+Style/CaseEquality:
+  Exclude:
+    - 'spec/matchers/comparison_spec.rb'

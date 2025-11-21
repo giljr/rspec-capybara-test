@@ -1,0 +1,14 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# test/fixtures/posts.yml
+
+first_post:
+  id: 1
+  title: "Meu primeiro post"
+  body: "Este é o conteúdo do primeiro post."
+  user: valid_user
+
+second_post:
+  id: 2
+  title: "Outro post"
+  body: "Mais conteúdo interessante."
+  user: another_user

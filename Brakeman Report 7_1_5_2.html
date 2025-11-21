@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Brakeman Report</title>
+  <script type="text/javascript" src="Brakeman%20Report%207_1_5_2_files/jquery-2.1.4.min.js"></script>
+  <script type="text/javascript" src="Brakeman%20Report%207_1_5_2_files/jquery.dataTables.min.js"></script>
+  <script type="text/javascript">
+    function toggle(context) {
+      var elem = document.getElementById(context);
+
+      if (elem.style.display != "block") {
+        elem.style.display = "block";
+
+        elem.querySelectorAll("table").forEach(function(table) {
+          $(table).DataTable().columns.adjust();
+        });
+      } else {
+        elem.style.display = "none";
+      }
+
+      elem.parentNode.scrollIntoView();
+    }
+
+    $(document).ready(function() {
+      $('table').DataTable({
+        searching: false,
+        paging:    false,
+        info:      false
+      });
+    });
+  </script>
+  <style>
+    /* CSS style used for HTML reports */
+
+body {
+  font-family: sans-serif;
+  color: #161616;
+}
+
+a {
+  color: #161616;
+}
+
+p {
+  font-weight: bold;
+  font-size: 11pt;
+  color: #2D0200;
+ }
+
+ th {
+   background-color: #980905;
+   border-bottom: 5px solid #530200;
+   color: white;
+   font-size: 11pt;
+   padding: 1px 8px 1px 8px;
+ }
+
+ td {
+   border-bottom: 2px solid white;
+   font-family: monospace;
+   padding: 5px 8px 1px 8px;
+ }
+
+ table {
+   background-color: #FCF4D4;
+   border-collapse: collapse;
+ }
+
+ h1 {
+   color: #2D0200;
+   font-size: 14pt;
+ }
+
+ h2 {
+   color: #2D0200;
+   font-size: 12pt;
+ }
+
+ span.high-confidence {
+   font-weight:bold;
+   color: red;
+ }
+
+ span.med-confidence {
+ }
+
+ span.weak-confidence {
+   color:gray;
+ }
+
+ div.warning_message {
+   cursor: pointer;
+ }
+
+ div.warning_message:hover {
+   background-color: white;
+ }
+
+ table caption {
+   background-color: #FFE;
+   padding: 2px;
+ }
+
+ table.context {
+   margin-top: 5px;
+   margin-bottom: 5px;
+   border-left: 1px solid #90e960;
+   color: #212121;
+ }
+
+ tr.context {
+   background-color: white;
+ }
+
+ tr.first {
+   border-top: 1px solid #7ecc54;
+   padding-top: 2px;
+ }
+
+ tr.error {
+  background-color: #f4c1c1 !important
+ }
+
+ tr.near_error {
+  background-color: #f4d4d4 !important
+ }
+
+ tr.alt {
+   background-color: #e8f4d4;
+ }
+
+ td.context {
+   padding: 2px 10px 0px 6px;
+   border-bottom: none;
+ }
+
+ td.context_line {
+   padding: 2px 8px 0px 7px;
+   border-right: 1px solid #b3bda4;
+   border-bottom: none;
+   color: #6e7465;
+ }
+
+ pre.context {
+   margin-bottom: 1px;
+ }
+
+ .user_input {
+   background-color: #fcecab;
+ }
+
+ div.render_path {
+   display: none;
+   background-color: #ffe;
+   padding: 5px;
+   margin: 2px 0px 2px 0px;
+ }
+
+ div.template_name {
+   cursor: pointer;
+ }
+
+ div.template_name:hover {
+   background-color: white;
+ }
+
+ span.code {
+   font-family: monospace;
+ }
+
+ span.filename {
+   font-family: monospace;
+ }
+
+  </style>
+</head>
+<body>
+
+<h1>Brakeman Report</h1>
+<div id="DataTables_Table_0_wrapper" class="dataTables_wrapper no-footer"><table id="DataTables_Table_0" class="dataTable no-footer" role="grid">
+  <thead>
+    <tr role="row"><th class="sorting_asc" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Application Path: activate to sort column descending">Application Path</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1" colspan="1" style="width: 69px;" aria-label="Rails Version: activate to sort column ascending">Rails Version</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1" colspan="1" style="width: 93px;" aria-label="Brakeman Version: activate to sort column ascending">Brakeman Version</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1" colspan="1" style="width: 94px;" aria-label="Report Time: activate to sort column ascending">Report Time</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1" colspan="1" style="width: 1368px;" aria-label="Checks Performed: activate to sort column ascending">Checks Performed</th></tr>
+  </thead>
+  <tbody>
+    
+  <tr role="row" class="odd">
+      <td class="sorting_1">/builds/glrt-t1_/1/rails/rspec-capybara-test</td>
+      <td>7.1.5.2</td>
+      <td>7.1.0
+      </td><td>
+        2025-10-09 16:55:03 +0000<br><br>
+        0.253614235 seconds
+      </td>
+      <td>BasicAuth, BasicAuthTimingAttack, CSRFTokenForgeryCVE, 
+ContentTag, CookieSerialization, CreateWith, CrossSiteScripting, 
+DefaultRoutes, Deserialize, DetailedExceptions, DigestDoS, 
+DynamicFinders, EOLRails, EOLRuby, EscapeFunction, Evaluation, Execute, 
+FileAccess, FileDisclosure, FilterSkipping, ForgerySetting, HeaderDoS, 
+I18nXSS, JRubyXML, JSONEncoding, JSONEntityEscape, JSONParsing, LinkTo, 
+LinkToHref, MailTo, MassAssignment, MimeTypeDoS, ModelAttrAccessible, 
+ModelAttributes, ModelSerialize, NestedAttributes, 
+NestedAttributesBypass, NumberToCurrency, PageCachingCVE, Pathname, 
+PermitAttributes, QuoteTableName, Ransack, Redirect, RegexDoS, Render, 
+RenderDoS, RenderInline, ResponseSplitting, RouteDoS, SQL, SQLCVEs, 
+SSLVerify, SafeBufferManipulation, SanitizeConfigCve, SanitizeMethods, 
+SelectTag, SelectVulnerability, Send, SendFile, SessionManipulation, 
+SessionSettings, SimpleFormat, SingleQuotes, SkipBeforeFilter, 
+SprocketsPathTraversal, StripTags, SymbolDoSCVE, TemplateInjection, 
+TranslateBug, UnsafeReflection, UnsafeReflectionMethods, 
+ValidationRegex, VerbConfusion, WeakRSAKey, WithoutProtection, XMLDoS, 
+YAMLParsing</td>
+    </tr></tbody>
+</table></div>
+<br>
+<h2 id="summary">Summary</h2>
+<div id="DataTables_Table_1_wrapper" class="dataTables_wrapper no-footer"><table id="DataTables_Table_1" class="dataTable no-footer" role="grid">
+  <thead>
+    <tr role="row"><th class="sorting_asc" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Scanned/Reported: activate to sort column descending">Scanned/Reported</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" style="width: 40px;" aria-label="Total: activate to sort column ascending">Total</th></tr>
+  </thead>
+  <tbody>
+    
+    
+    
+    
+    
+  
+    
+  
+  <tr role="row" class="odd">
+      <td class="sorting_1">Controllers</td>
+      <td>10</td>
+    </tr><tr role="row" class="even">
+      <td class="sorting_1">Errors</td>
+      <td>0</td>
+    </tr><tr role="row" class="odd">
+      <td class="sorting_1">Ignored Warnings</td>
+      <td>0</td>
+    </tr><tr role="row" class="even">
+      <td class="sorting_1">Models</td>
+      <td>3</td>
+    </tr><tr role="row" class="odd">
+      <td class="sorting_1">Security Warnings</td>
+      <td>1 <span class="high-confidence">(1)</span></td>
+    </tr><tr role="row" class="even">
+      <td class="sorting_1">Templates</td>
+      <td>28</td>
+    </tr></tbody>
+</table></div>
+<br>
+<div id="DataTables_Table_2_wrapper" class="dataTables_wrapper no-footer"><table id="DataTables_Table_2" class="dataTable no-footer" role="grid">
+  <thead>
+    <tr role="row"><th class="sorting_asc" tabindex="0" aria-controls="DataTables_Table_2" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Warning Type: activate to sort column descending">Warning Type</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_2" rowspan="1" colspan="1" style="width: 40px;" aria-label="Total: activate to sort column ascending">Total</th></tr>
+  </thead>
+  <tbody>
+  
+    
+  
+  <tr role="row" class="odd">
+      <td class="sorting_1">Unmaintained Dependency</td>
+      <td>1</td>
+    </tr></tbody>
+</table></div>
+<br>
+<h2>Security Warnings</h2>  
+<div id="DataTables_Table_3_wrapper" class="dataTables_wrapper no-footer"><table id="DataTables_Table_3" class="dataTable no-footer" role="grid">
+  <thead>
+    <tr role="row"><th class="sorting_asc" tabindex="0" aria-controls="DataTables_Table_3" rowspan="1" colspan="1" aria-sort="ascending" aria-label="Confidence: activate to sort column descending">Confidence</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_3" rowspan="1" colspan="1" style="width: 43px;" aria-label="Class: activate to sort column ascending">Class</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_3" rowspan="1" colspan="1" style="width: 63px;" aria-label="Method: activate to sort column ascending">Method</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_3" rowspan="1" colspan="1" style="width: 166px;" aria-label="Warning Type: activate to sort column ascending">Warning Type</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_3" rowspan="1" colspan="1" style="width: 60px;" aria-label="CWE ID: activate to sort column ascending">CWE ID</th><th class="sorting" tabindex="0" aria-controls="DataTables_Table_3" rowspan="1" colspan="1" style="width: 426px;" aria-label="Message: activate to sort column ascending">Message</th></tr>
+  </thead>
+  <tbody>
+  
+    
+  
+  <tr role="row" class="odd">
+      <td class="sorting_1"><span class="high-confidence">High</span></td>
+      <td></td>
+      <td></td>
+      <td><a rel="noreferrer" href="https://brakemanscanner.org/docs/warning_types/unmaintained_dependency/">Unmaintained Dependency</a></td>
+      <td>[1104]</td>
+      <td><div class="warning_message" onclick="toggle('context1');toggle('message1');toggle('full_message1')">Support for Rails 7.1.5.2 ended on 2025-10-01 near line 267<div id="context1_wrapper" class="dataTables_wrapper no-footer"><table id="context1" class="context dataTable no-footer" style="display:none" role="grid"><caption>Gemfile.lock</caption>      <thead style="display:none">
+        <tr role="row"><th class="sorting_asc" tabindex="0" aria-controls="context1" rowspan="1" colspan="1" aria-sort="ascending" aria-label="line number: activate to sort column descending">line number</th><th class="sorting" tabindex="0" aria-controls="context1" rowspan="1" colspan="1" style="width: 0px;" aria-label="line content: activate to sort column ascending">line content</th></tr>
+      </thead>
+      <tbody>
+        
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+<tr class="context first odd" role="row">
+          <td class="context_line sorting_1">
+            <pre class="context">262</pre>
+          </td>
+          <td class="context">
+            <pre class="context">      rack (&gt;= 3.0.0)</pre>
+          </td>
+        </tr><tr class="context alt even" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">263</pre>
+            </td>
+            <td class="context">
+              <pre class="context">    rack-test (2.2.0)</pre>
+            </td>
+          </tr><tr class="context odd" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">264</pre>
+            </td>
+            <td class="context">
+              <pre class="context">      rack (&gt;= 1.3)</pre>
+            </td>
+          </tr><tr class="context alt even" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">265</pre>
+            </td>
+            <td class="context">
+              <pre class="context">    rackup (2.2.1)</pre>
+            </td>
+          </tr><tr class="context near_error odd" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">266</pre>
+            </td>
+            <td class="context">
+              <pre class="context">      rack (&gt;= 3)</pre>
+            </td>
+          </tr><tr class="context alt error even" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">267</pre>
+            </td>
+            <td class="context">
+              <pre class="context">    rails (7.1.5.2)</pre>
+            </td>
+          </tr><tr class="context near_error odd" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">268</pre>
+            </td>
+            <td class="context">
+              <pre class="context">      actioncable (= 7.1.5.2)</pre>
+            </td>
+          </tr><tr class="context alt even" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">269</pre>
+            </td>
+            <td class="context">
+              <pre class="context">      actionmailbox (= 7.1.5.2)</pre>
+            </td>
+          </tr><tr class="context odd" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">270</pre>
+            </td>
+            <td class="context">
+              <pre class="context">      actionmailer (= 7.1.5.2)</pre>
+            </td>
+          </tr><tr class="context alt even" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">271</pre>
+            </td>
+            <td class="context">
+              <pre class="context">      actionpack (= 7.1.5.2)</pre>
+            </td>
+          </tr><tr class="context odd" role="row">
+            <td class="context_line sorting_1">
+              <pre class="context">272</pre>
+            </td>
+            <td class="context">
+              <pre class="context">      actiontext (= 7.1.5.2)</pre>
+            </td>
+          </tr></tbody></table></div></div></td>
+    </tr></tbody>
+</table></div>
+</body></html>
